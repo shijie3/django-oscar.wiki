@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- SQL XML created by WWW SQL Designer, https://github.com/ondras/wwwsqldesigner/ -->
+<!-- Active URL: http://127.0.0.1:8000/designer/static/designer/index.html -->
 <sql>
-<datatypes db="postgresql">
+<datatypes db="mysql">
 
 <group color="rgb(238,238,170)" label="Numeric">
 <type label="Integer" quote="" sql="INTEGER" length="0" re="INT"/> <type label="Small Integer" quote="" sql="SMALLINT" length="0"/> <type label="Big Integer" quote="" sql="BIGINT" length="0"/> <type label="Decimal" quote="" sql="DECIMAL" length="1" re="numeric"/> <type label="Serial" quote="" sql="SERIAL" length="0" re="SERIAL4" fk="Integer"/> <type label="Big Serial" quote="" sql="BIGSERIAL" length="0" re="SERIAL8" fk="Big Integer"/> <type label="Real" quote="" sql="BIGINT" length="0"/> <type label="Single precision" quote="" sql="FLOAT" length="0"/> <type label="Double precision" quote="" sql="DOUBLE" length="0" re="DOUBLE"/>
@@ -173,7 +175,7 @@
 </row>
 <row name="type" null="1" autoincrement="0">
 <datatype>CHAR(2)</datatype>
-<default>'订单类型'</default></row>
+</row>
 <row name="start_date" null="0" autoincrement="0">
 <datatype>DATE</datatype>
 <comment>开始时间</comment>
@@ -266,7 +268,7 @@
 </row>
 <row name="details" null="1" autoincrement="0">
 <datatype>TEXT</datatype>
-<comment>商品详情</comment>
+<default>NULL</default><comment>商品详情</comment>
 </row>
 <key type="PRIMARY" name="">
 <part>id</part>
@@ -274,15 +276,15 @@
 <comment>商品表</comment>
 </table>
 <table x="720" y="1555" name="container">
-<row name="id" null="0" autoincrement="0">
+<row name="id" null="0" autoincrement="1">
 <datatype>INTEGER</datatype>
-<default>NULL</default></row>
+</row>
 <row name="name" null="0" autoincrement="0">
 <datatype>VARCHAR(32)</datatype>
 <comment>货柜短名称</comment>
 </row>
 <row name="group_id" null="0" autoincrement="0">
-<datatype>VARCHAR</datatype>
+<datatype>INTEGER</datatype>
 <relation table="container_group" row="id" />
 <comment>货柜分组ID</comment>
 </row>
@@ -317,9 +319,9 @@
 <comment>货柜信息表</comment>
 </table>
 <table x="1365" y="1628" name="container_channel">
-<row name="id" null="1" autoincrement="1">
+<row name="id" null="0" autoincrement="1">
 <datatype>INTEGER</datatype>
-<default>NULL</default></row>
+</row>
 <row name="container_id" null="0" autoincrement="0">
 <datatype>INTEGER</datatype>
 <relation table="container" row="id" />
@@ -329,9 +331,9 @@
 <datatype>INTEGER</datatype>
 <comment>货道ID</comment>
 </row>
-<row name="product_id" null="1" autoincrement="0">
+<row name="goods_id" null="1" autoincrement="0">
 <datatype>VARCHAR(32)</datatype>
-<relation table="goods" row="id" />
+<default>NULL</default><relation table="goods" row="id" />
 <comment>商品ID</comment>
 </row>
 <row name="count" null="0" autoincrement="0">
@@ -389,15 +391,15 @@
 <comment>子订单货道记录表</comment>
 </table>
 <table x="168" y="1539" name="goods_price">
-<row name="id" null="1" autoincrement="1">
+<row name="id" null="0" autoincrement="1">
 <datatype>INTEGER</datatype>
-<default>NULL</default></row>
+</row>
 <row name="product_id" null="0" autoincrement="0">
 <datatype>VARCHAR(32)</datatype>
 <relation table="goods" row="id" />
 <comment>商品ID</comment>
 </row>
-<row name="orig_price " null="0" autoincrement="0">
+<row name="orig_price" null="0" autoincrement="0">
 <datatype>DECIMAL</datatype>
 <comment>原价</comment>
 </row>
@@ -415,9 +417,9 @@
 <comment>商品价格表</comment>
 </table>
 <table x="1194" y="1152" name="pickup_code">
-<row name="id" null="1" autoincrement="1">
+<row name="id" null="0" autoincrement="1">
 <datatype>INTEGER</datatype>
-<default>NULL</default></row>
+</row>
 <row name="order_id" null="0" autoincrement="0">
 <datatype>VARCHAR(32)</datatype>
 <relation table="order" row="id" />
@@ -496,7 +498,7 @@
 </key>
 <comment>货柜提供商信息</comment>
 </table>
-<table x="242" y="1354.3333333333335" name="image">
+<table x="242" y="1354" name="image">
 <row name="id" null="0" autoincrement="1">
 <datatype>INTEGER</datatype>
 <comment>图片编号ID</comment>
