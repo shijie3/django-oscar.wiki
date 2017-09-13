@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- SQL XML created by WWW SQL Designer, https://github.com/ondras/wwwsqldesigner/ -->
+<!-- Active URL: http://127.0.0.1:8000/designer/static/designer/index.html -->
+<sql>
+<datatypes db="mysql">
+
+<group color="rgb(238,238,170)" label="Numeric"> <type label="Integer" quote="" sql="INTEGER" length="0" re="INT"/> <type label="Small Integer" quote="" sql="SMALLINT" length="0"/> <type label="Big Integer" quote="" sql="BIGINT" length="0"/> <type label="Decimal" quote="" sql="DECIMAL" length="1" re="numeric"/> <type label="Serial" quote="" sql="SERIAL" length="0" re="SERIAL4" fk="Integer"/> <type label="Big Serial" quote="" sql="BIGSERIAL" length="0" re="SERIAL8" fk="Big Integer"/> <type label="Real" quote="" sql="BIGINT" length="0"/> <type label="Single precision" quote="" sql="FLOAT" length="0"/> <type label="Double precision" quote="" sql="DOUBLE" length="0" re="DOUBLE"/> </group>
+
+<group color="rgb(255,200,200)" label="Character"> <type label="Char" quote="'" sql="CHAR" length="1"/> <type label="Varchar" quote="'" sql="VARCHAR" length="1" re="CHARACTER VARYING"/> <type label="Text" quote="'" sql="TEXT" length="0"/> <type label="Binary" quote="'" sql="BYTEA" length="1"/> <type label="Boolean" quote="'" sql="BOOLEAN" length="0"/> </group>
+
+<group color="rgb(200,255,200)" label="Date &amp; Time"> <type label="Date" quote="'" sql="DATE" length="0"/> <type label="Time" quote="'" sql="TIME" length="1"/> <type label="Time w/ TZ" quote="'" sql="TIME WITH TIME ZONE" length="0"/> <type label="Interval" quote="'" sql="INTERVAL" length="1"/> <type label="Timestamp" quote="'" sql="TIMESTAMP" length="1"/> <type label="Timestamp w/ TZ" quote="'" sql="TIMESTAMP WITH TIME ZONE" length="0"/> <type label="Timestamp wo/ TZ" quote="'" sql="TIMESTAMP WITHOUT TIME ZONE" length="0"/> </group>
+
+<group color="rgb(200,200,255)" label="Miscellaneous"> <type label="XML" quote="'" sql="XML" length="1"/> <type label="Bit" quote="'" sql="BIT" length="1"/> <type label="Bit Varying" quote="'" sql="VARBIT" length="1" re="BIT VARYING"/> <type label="Inet Host Addr" quote="'" sql="INET" length="0"/> <type label="Inet CIDR Addr" quote="'" sql="CIDR" length="0"/> <type label="Geometry" quote="'" sql="GEOMETRY" length="0"/> </group> </datatypes><table x="1147" y="782" name="customer">
+<row name="id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>客户ID</comment>
+</row>
+<row name="telephone" null="0" autoincrement="0">
+<datatype>VARCHAR(20)</datatype>
+<default>'NULL'</default><comment>电话号码</comment>
+</row>
+<row name="nickname" null="1" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<default>NULL</default><comment>别名</comment>
+</row>
+<row name="sex" null="1" autoincrement="0">
+<datatype>CHAR(1)</datatype>
+<default>NULL</default><comment>性别</comment>
+</row>
+<row name="account_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="account" row="id" />
+<comment>账户ID</comment>
+</row>
+<row name="app_id" null="0" autoincrement="0">
+<datatype>VARCHAR(64)</datatype>
+<comment>微信APP_ID</comment>
+</row>
+<row name="create_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>创建时间</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>客户表</comment>
+</table>
+<table x="763" y="845" name="account">
+<row name="id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>账户ID</comment>
+</row>
+<row name="balance" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<default>0.00</default><comment>账户余额</comment>
+</row>
+<row name="point" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<default>0</default><comment>会员积分</comment>
+</row>
+<row name="create_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>创建时间</comment>
+</row>
+<row name="update_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>更新时间</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>账户表</comment>
+</table>
+<table x="463" y="774" name="account_history">
+<row name="id" null="0" autoincrement="1">
+<datatype>INTEGER</datatype>
+<comment>账户历史编号</comment>
+</row>
+<row name="account_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="account" row="id" />
+<comment>账户ID</comment>
+</row>
+<row name="type" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<comment>账户操作类型</comment>
+</row>
+<row name="change" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<default>0.00</default><comment>变动金额</comment>
+</row>
+<row name="balance" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<comment>余额</comment>
+</row>
+<row name="order_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<default>'NULL'</default><relation table="order" row="id" />
+<comment>订单ID</comment>
+</row>
+<row name="point_change" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<default>0</default><comment>积分变化</comment>
+</row>
+<row name="point_balance" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<default>0</default><comment>积分余额</comment>
+</row>
+<row name="create_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>操作时间</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>账户历史表</comment>
+</table>
+<table x="582" y="1069" name="order">
+<row name="id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>订单ID</comment>
+</row>
+<row name="customer_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="customer" row="id" />
+<comment>客户ID</comment>
+</row>
+<row name="type" null="1" autoincrement="0">
+<datatype>CHAR(2)</datatype>
+<default>NULL</default></row>
+<row name="start_date" null="0" autoincrement="0">
+<datatype>DATE</datatype>
+<comment>开始时间</comment>
+</row>
+<row name="end_date" null="0" autoincrement="0">
+<datatype>DATE</datatype>
+<comment>截止时间</comment>
+</row>
+<row name="container_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>货柜编号ID</comment>
+</row>
+<row name="status" null="0" autoincrement="0">
+<datatype>CHAR(2)</datatype>
+<comment>订单状态</comment>
+</row>
+<row name="total_price" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<comment>订单总额</comment>
+</row>
+<row name="pay_id" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<relation table="order_pay" row="id" />
+<comment>付款ID</comment>
+</row>
+<row name="create_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>创建时间</comment>
+</row>
+<row name="update_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>更新时间</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>订单表</comment>
+</table>
+<table x="842" y="1263" name="sub_order">
+<row name="id" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<comment>子订单ID</comment>
+</row>
+<row name="order_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="order" row="id" />
+<comment>主订单ID</comment>
+</row>
+<row name="goods_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="goods" row="id" />
+<comment>商品ID</comment>
+</row>
+<row name="count" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<comment>数量</comment>
+</row>
+<row name="left_count" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<comment>剩余数量</comment>
+</row>
+<row name="total_price" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<comment>总额</comment>
+</row>
+<row name="pay" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<comment>付款</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>子订单</comment>
+</table>
+<table x="459" y="1383" name="goods">
+<row name="id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>商品ID</comment>
+</row>
+<row name="cate_id" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<comment>商品种类</comment>
+</row>
+<row name="supplier" null="0" autoincrement="0">
+<datatype>VARCHAR(64)</datatype>
+<comment>提供商信息</comment>
+</row>
+<row name="title" null="0" autoincrement="0">
+<datatype>VARCHAR(128)</datatype>
+<comment>标题</comment>
+</row>
+<row name="details" null="1" autoincrement="0">
+<datatype>TEXT</datatype>
+<default>NULL</default><comment>商品详情</comment>
+</row>
+<row name="status" null="0" autoincrement="0">
+<datatype>CHAR(1)</datatype>
+<comment>商品状态</comment>
+</row>
+<row name="create_time" null="0" autoincrement="0">
+<datatype>DATE</datatype>
+<comment>上架时间</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>商品表</comment>
+</table>
+<table x="634" y="1543" name="container">
+<row name="id" null="0" autoincrement="1">
+<datatype>INTEGER</datatype>
+</row>
+<row name="name" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>货柜短名称</comment>
+</row>
+<row name="group_id" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<relation table="container_group" row="id" />
+<comment>货柜分组ID</comment>
+</row>
+<row name="container_code" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>货柜厂商编码</comment>
+</row>
+<row name="supplier_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="container_supplier" row="id" />
+<comment>提供商ID</comment>
+</row>
+<row name="access_info" null="0" autoincrement="0">
+<datatype>VARCHAR(128)</datatype>
+<comment>接入配置</comment>
+</row>
+<row name="addr" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<default>'NULL'</default><comment>详细地址</comment>
+</row>
+<row name="status" null="0" autoincrement="0">
+<datatype>CHAR(2)</datatype>
+<comment>状态</comment>
+</row>
+<row name="start_date" null="0" autoincrement="0">
+<datatype>DATE</datatype>
+<comment>货柜启动时间</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>货柜信息表</comment>
+</table>
+<table x="1139" y="1513" name="container_channel">
+<row name="id" null="0" autoincrement="1">
+<datatype>INTEGER</datatype>
+</row>
+<row name="container_id" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<relation table="container" row="id" />
+<comment>货柜ID</comment>
+</row>
+<row name="channel_id" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<comment>货道ID</comment>
+</row>
+<row name="goods_id" null="1" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<default>NULL</default><relation table="goods" row="id" />
+<comment>商品ID</comment>
+</row>
+<row name="count" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<comment>数量</comment>
+</row>
+<row name="start_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>开始时间</comment>
+</row>
+<row name="end_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>有效截止时间</comment>
+</row>
+<row name="status" null="0" autoincrement="0">
+<datatype>CHAR(1)</datatype>
+<comment>是否使用</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>货道详细</comment>
+</table>
+<table x="1157" y="1258" name="order_pick_history">
+<row name="id" null="0" autoincrement="1">
+<datatype>INTEGER</datatype>
+<comment>编号ID</comment>
+</row>
+<row name="order_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="order" row="id" />
+<comment>订单ID</comment>
+</row>
+<row name="sub_order_id" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<relation table="sub_order" row="id" />
+<comment>子订单ID</comment>
+</row>
+<row name="customer_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>客户ID</comment>
+</row>
+<row name="container_channel_id" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<relation table="container_channel" row="id" />
+<comment>货道ID</comment>
+</row>
+<row name="create_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>创建时间</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>子订单货道记录表</comment>
+</table>
+<table x="190" y="1449" name="goods_price">
+<row name="id" null="0" autoincrement="1">
+<datatype>INTEGER</datatype>
+</row>
+<row name="product_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="goods" row="id" />
+<comment>商品ID</comment>
+</row>
+<row name="orig_price" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<comment>原价</comment>
+</row>
+<row name="retail_price" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<comment>零售价</comment>
+</row>
+<row name="reduced_price" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<comment>折扣价</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>商品价格表</comment>
+</table>
+<table x="1077" y="1032" name="pickup_code">
+<row name="id" null="0" autoincrement="1">
+<datatype>INTEGER</datatype>
+</row>
+<row name="order_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="order" row="id" />
+<comment>订单ID</comment>
+</row>
+<row name="container_group_id" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<comment>货柜分组ID</comment>
+</row>
+<row name="code" null="0" autoincrement="0">
+<datatype>VARCHAR(9)</datatype>
+<comment>取货码</comment>
+</row>
+<row name="start_time" null="0" autoincrement="0">
+<datatype>TIMESTAMP</datatype>
+<comment>有效日期</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>取货码管理</comment>
+</table>
+<table x="407" y="1616" name="container_group">
+<row name="id" null="0" autoincrement="0">
+<datatype>INTEGER</datatype>
+<comment>组ID</comment>
+</row>
+<row name="name" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>货柜分组别名</comment>
+</row>
+<row name="addr1" null="0" autoincrement="0">
+<datatype>CHAR(2)</datatype>
+<comment>省份</comment>
+</row>
+<row name="addr2" null="0" autoincrement="0">
+<datatype>CHAR(2)</datatype>
+<comment>市</comment>
+</row>
+<row name="addr3" null="0" autoincrement="0">
+<datatype>CHAR(2)</datatype>
+<comment>区</comment>
+</row>
+<row name="addr4" null="0" autoincrement="0">
+<datatype>VARCHAR(128)</datatype>
+<default>'NULL'</default><comment>街道</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>货柜组</comment>
+</table>
+<table x="833" y="1726" name="container_supplier">
+<row name="id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>货柜提供商ID</comment>
+</row>
+<row name="name" null="0" autoincrement="0">
+<datatype>VARCHAR(64)</datatype>
+<comment>提供商名称</comment>
+</row>
+<row name="user_name" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<comment>提供者</comment>
+</row>
+<row name="telephone" null="0" autoincrement="0">
+<datatype>VARCHAR(20)</datatype>
+<comment>电话</comment>
+</row>
+<row name="address" null="1" autoincrement="0">
+<datatype>VARCHAR(128)</datatype>
+<default>NULL</default><comment>提供商地址</comment>
+</row>
+<row name="join_time" null="0" autoincrement="0">
+<datatype>DATE</datatype>
+<comment>提供商时间</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>货柜提供商信息</comment>
+</table>
+<table x="223" y="1258" name="image">
+<row name="id" null="0" autoincrement="1">
+<datatype>INTEGER</datatype>
+<comment>图片编号ID</comment>
+</row>
+<row name="goods_id" null="0" autoincrement="0">
+<datatype>VARCHAR(32)</datatype>
+<relation table="goods" row="id" />
+<comment>商品ID</comment>
+</row>
+<row name="type" null="0" autoincrement="0">
+<datatype>CHAR(1)</datatype>
+<comment>图片类型</comment>
+</row>
+<row name="file_path" null="0" autoincrement="0">
+<datatype>VARCHAR(128)</datatype>
+<comment>图片地址</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>图片资源表</comment>
+</table>
+<table x="354" y="1118" name="order_pay">
+<row name="id" null="1" autoincrement="1">
+<datatype>INTEGER</datatype>
+<default>NULL</default></row>
+<row name="type" null="0" autoincrement="0">
+<datatype>CHAR(1)</datatype>
+<comment>支付方式</comment>
+</row>
+<row name="pay" null="0" autoincrement="0">
+<datatype>DECIMAL</datatype>
+<comment>付款</comment>
+</row>
+<row name="pay_info" null="0" autoincrement="0">
+<datatype>VARCHAR(256)</datatype>
+<default>'NULL'</default><comment>支付ID</comment>
+</row>
+<key type="PRIMARY" name="">
+<part>id</part>
+</key>
+<comment>订单支付信息</comment>
+</table>
+</sql>
